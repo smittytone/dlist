@@ -1,6 +1,23 @@
 // swift-tools-version: 5.10
 import PackageDescription
 
+// `Clibudev` is only needed on Linux. SwiftPM queries pkg-config for every system library
+// target in the graph, regardless of any platform condition on the dependency, so only
+// declare the target on Linux to avoid a "couldn't find pc file" warning on macOS.
+#if os(Linux)
+let udevDependencies: [Target.Dependency] = [.target(name: "Clibudev")]
+let udevTargets: [Target] = [
+    .systemLibrary(
+        name: "Clibudev",
+        path: "clibudev",
+        pkgConfig: "libudev"
+    )
+]
+#else
+let udevDependencies: [Target.Dependency] = []
+let udevTargets: [Target] = []
+#endif
+
 let package = Package(
     name: "dlist",
     dependencies: [
@@ -11,8 +28,7 @@ let package = Package(
             name: "dlist",
             dependencies: [
                 .product(name: "Clicore", package: "clicore"),
-                .target(name: "Clibudev", condition: .when(platforms: [.linux])),
-            ],
+            ] + udevDependencies,
             path: "dlist",
             exclude: [
                 // `Info.plist` is not a Swift source file, so its must be excluded
@@ -33,11 +49,6 @@ let package = Package(
                     .when(platforms: [.macOS])
                 )
             ]
-        ),
-        .systemLibrary(
-            name: "Clibudev",
-            path: "clibudev",
-            pkgConfig: "libudev"
         )
-    ]
+    ] + udevTargets
 )
