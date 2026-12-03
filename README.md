@@ -81,7 +81,7 @@ macOS adds a number of devices to the `/dev/cu.*` set, none of which can be used
 * `cd /path/to/repo`
 * `swift build -c release`
 
-The macOS binary will be located in `.build/{architecture}/release/`
+The macOS binary will be located in `.build/release/`
 
 ### Linux (Swift Compiler)
 
@@ -93,7 +93,7 @@ The macOS binary will be located in `.build/{architecture}/release/`
 
 **Note** On the Raspberry Pi 5, the build process and running `dlist` will emit `swift runtime: unable to protect... disabling backtracing` messages. To avoid these, you can add the flag `--static-swift-stdlib`. The *quid pro quo* is that it may start up more slowly and will be a much larger build. An alternative approach is to add `export SWIFT_BACKTRACE='enable=no'` to your shell profile file. This removes the messages, keeps the binary size low, but of course disables Swift's improved crash reporting.
 
-The Linux binary will be located in `.build/{architecture}/release/`
+The Linux binary will be located in `.build/release/`
 
 ## Version Management
 
