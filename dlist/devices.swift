@@ -141,7 +141,7 @@ extension Dlist {
                 // Tabulate info output
                 var rows: [[String]] = [[" ", "Device Path", "Device Type", "Vendor"]]
                 var widths = [rows[0][0].count, rows[0][1].count, rows[0][2].count, rows[0][3].count]
-                var count = 1
+                var count = useDevice != -1 ? useDevice : 1
                 for device in showDeviceList {
                     let deviceNumber = String(format: "%d", count)
                     let devicePath = settings.DEV_DIR_PATH + device
